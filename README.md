@@ -47,7 +47,7 @@ Start with Total Sales by Region. Enable the optional encoder for combined units
 
 ## Validation and scope
 
-Local pytest run — 7 passed in 3.63s. Edge was used to exercise the local interface. Hosted checks run separately. Small in-design benchmark. The score cannot establish general question answering ability. One aggregate, at most one grouping and no row filters or joins. External LLM paths are absent. Generated explanations use templates. The three-second interrupt is a soft SQL limit, separate from parsing and inference. Intended for local use without hostile public traffic.
+Local pytest run — 7 passed with warnings treated as errors. Edge was used to exercise the local interface. Hosted checks run separately. Small in-design benchmark. The score cannot establish general question answering ability. One aggregate, at most one grouping and no row filters or joins. External LLM paths are absent. Generated explanations use templates. The three-second interrupt is a soft SQL limit, separate from parsing and inference. Intended for local use without hostile public traffic.
 
 **Next experiment** — Collect independent questions with ambiguous names, measure abstention and require user confirmation when inferred intent differs from exact grammar.
 
