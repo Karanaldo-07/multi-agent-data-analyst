@@ -13,4 +13,21 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q
+      - name: Fetch and verify MiniLM and evaluate the semantic route
+        run: |
+          python pipeline.py
+          test -s .cache/model_quantized.onnx
+          test -s .cache/tokenizer.json
+      - name: Run the full suite and reject skipped tests
+        run: |
+          python -m pytest -q -rs --junitxml=.cache/results.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          results = ET.parse(".cache/results.xml")
+          if results.find(".//skipped") is not None:
+              raise SystemExit("The full CI suite must run without skips")
+          if results.find(".//testcase[@name='test_semantic']") is None:
+              raise SystemExit("test_semantic was not collected")
+          print("Verified test_semantic and zero skips")
+          PY

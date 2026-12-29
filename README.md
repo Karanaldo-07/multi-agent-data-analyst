@@ -43,6 +43,8 @@ uv venv --python 3.12 --seed
 
 Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding.
 
+GitHub Actions runs `python pipeline.py` before pytest. The pipeline downloads the pinned pretrained MiniLM encoder and tokenizer, verifies their checksums and evaluates the benchmark. The job checks the generated files and fails if any test skips or if `test_semantic` is missing. To exercise the four semantic queries locally, run the pipeline first with network access. The files under `.cache/` stay on the runner.
+
 Start with Total Sales by Region. Enable the optional encoder for combined units. The benchmark command downloads about 24 MB of weights. For network-free grammar mode, install packages, skip pipeline.py and leave MiniLM unchecked. Use a CSV or first worksheet of a values-only XLSX up to 2 MB, 10,000 rows and 30 columns. Use unique short alphanumeric headers. POST /schema accepts a file. POST /analyze accepts file, question and semantic as form fields. Without a file the sample is used. History holds ten answers in page memory.
 
 ## Validation and scope
