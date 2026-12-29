@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "question": "Total sales by region",
+      "expected": {
+        "West": 620,
+        "South": 540,
+        "East": 960
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "What is the average sales?",
+      "expected": {
+        "All": 212
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "count rows by product",
+      "expected": {
+        "Desk": 3,
+        "Paper": 4,
+        "Chair": 3
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "median units",
+      "expected": {
+        "All": 2
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "sum of sales by product",
+      "expected": {
+        "Desk": 900,
+        "Paper": 450,
+        "Chair": 770
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "highest sales",
+      "expected": {
+        "All": 420
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "minimum units",
+      "expected": {
+        "All": 1
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "sum sales",
+      "expected": {
+        "All": 2120
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "total sales by regoin",
+      "expected": {
+        "West": 620,
+        "South": 540,
+        "East": 960
+      },
+      "passed": true,
+      "detail": "Exact grammar \u00b7 regoin \u2192 region"
+    },
+    {
+      "question": "mean units by region",
+      "expected": {
+        "West": 2.3333333333333335,
+        "South": 2.3333333333333335,
+        "East": 3.25
+      },
+      "passed": true,
+      "detail": "Exact grammar"
+    },
+    {
+      "question": "add up all sales",
+      "expected": {
+        "All": 2120
+      },
+      "passed": true,
+      "detail": "MiniLM suggested sum (cosine 0.67). Check intent."
+    },
+    {
+      "question": "middle value of sales",
+      "expected": {
+        "All": 195
+      },
+      "passed": true,
+      "detail": "MiniLM suggested median (cosine 0.78). Check intent."
+    },
+    {
+      "question": "biggest value of sales",
+      "expected": {
+        "All": 420
+      },
+      "passed": true,
+      "detail": "MiniLM suggested max (cosine 0.83). Check intent."
+    },
+    {
+      "question": "combined units",
+      "expected": {
+        "All": 27
+      },
+      "passed": true,
+      "detail": "MiniLM suggested sum (cosine 0.47). Check intent."
+    }
+  ],
+  "passed": 14,
+  "semantic": 4
+}

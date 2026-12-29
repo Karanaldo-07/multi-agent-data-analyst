@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Query notebook</title>
+    <script src="/plotly.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f8;
+        color: #132138;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header {
+        color: white;
+        background: #132138;
+      }
+      main,
+      .wrap {
+        max-width: 1280px;
+        margin: auto;
+        padding: 22px 4%;
+      }
+      .line,
+      nav,
+      .controls,
+      .kpis,
+      .charts {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .stamp,
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+      .stamp {
+        opacity: 0.8;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 42px);
+        letter-spacing: -1.2px;
+        margin: 13px 0 5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      nav {
+        gap: 24px;
+      }
+      a,
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      nav button {
+        padding: 9px 0;
+        border: none;
+        background: none;
+        color: #ccd4df;
+        border-bottom: 3px solid transparent;
+      }
+      nav .active {
+        color: white;
+        border-bottom-color: white;
+      }
+      header .wrap {
+        padding-bottom: 0;
+      }
+      a {
+        color: white;
+        font-size: 13px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        background: white;
+        border: 1px solid #c3ccd6;
+        border-radius: 6px;
+        padding: 9px 12px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 140px;
+      }
+      input[type="range"] {
+        width: 250px;
+        accent-color: #1756cd;
+      }
+      input[type="number"] {
+        width: 150px;
+      }
+      .controls {
+        margin-bottom: 18px;
+        align-items: end;
+      }
+      .card,
+      .kpi,
+      article {
+        background: white;
+        border: 1px solid #dce2ea;
+        border-radius: 12px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .kpi {
+        flex: 1 1 155px;
+        border-top: 3px solid #1756cd;
+      }
+      .kpi b {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      small {
+        color: #536277;
+        font-size: 13px;
+      }
+      .charts {
+        align-items: stretch;
+        margin: 16px 0;
+      }
+      .card {
+        flex: 1 1 365px;
+      }
+      .plot {
+        height: 267px;
+      }
+      article {
+        overflow: auto;
+        margin: 16px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #e5eaf0;
+      }
+      th {
+        background: #f3f6fa;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .note {
+        border-left: 4px solid #1756cd;
+        padding: 10px 15px;
+        margin: 16px 0;
+        background: #fff;
+      }
+      button.go {
+        background: #1756cd;
+        color: white;
+        border: none;
+      }
+      output {
+        display: block;
+        padding-top: 12px;
+        white-space: pre-wrap;
+      }
+      .error {
+        color: #992e20;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 12px 0 32px;
+      }
+      nav button {
+        border-radius: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #e2a044;
+      }
+      body {
+        background: #f7f8fa;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 262px minmax(0, 1fr);
+        padding: 0;
+        max-width: none;
+        min-height: 100vh;
+      }
+      aside {
+        background: #132138;
+        color: #fff;
+        padding: 28px 19px;
+        min-width: 0;
+      }
+      aside h1 {
+        font-size: 30px;
+        line-height: 1.1;
+        margin-bottom: 29px;
+      }
+      aside button,
+      aside input {
+        background: #243551;
+        color: white;
+        border: 1px solid #516483;
+        max-width: 100%;
+        text-align: left;
+        font-size: 13px;
+      }
+      aside button {
+        margin: 5px 0;
+        width: 100%;
+        overflow-wrap: anywhere;
+      }
+      section {
+        padding: 30px 4%;
+        min-width: 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          14px/1.6 Consolas,
+          monospace;
+        padding: 16px;
+        background: #eef2fb;
+        overflow-wrap: anywhere;
+      }
+      .path {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .path span {
+        padding: 6px 9px;
+        background: #e0f4ed;
+        color: #155444;
+        font-size: 12px;
+        border-radius: 4px;
+      }
+      .query {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+      }
+      .query input {
+        flex: 1;
+        min-width: 0;
+      }
+      #plot {
+        height: 240px;
+      }
+      aside a {
+        display: block;
+        margin: 12px 0 22px;
+      }
+      .card {
+        overflow: auto;
+      }
+      .card article {
+        padding: 0;
+        border: 0;
+      }
+      @media (max-width: 790px) {
+        main {
+          grid-template-columns: 100%;
+        }
+        aside {
+          padding: 15px;
+        }
+        aside h1 {
+          margin: 7px 0;
+        }
+        aside a {
+          margin: 5px 0;
+        }
+      }
+      aside label {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      aside input {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <span class="stamp">LOCAL ANALYSIS</span>
+        <h1>Query notebook</h1>
+        <label
+          >Use CSV or XLSX<input
+            id="file"
+            type="file"
+            accept=".xlsx,.csv"
+            onchange="schema()" /></label
+        ><a href="/example" download="orders.csv">Download sample CSV ↓</a>
+        <div id="columns"></div>
+        <h3>Recent answers</h3>
+        <div id="history">Session only</div>
+      </aside>
+      <section id="view">
+        <div class="line">
+          <h2>Ask about the table</h2>
+          <span class="muted" id="benchmark"></span>
+        </div>
+        <div class="query">
+          <input
+            id="question"
+            aria-label="Question"
+            value="Total Sales by Region"
+          /><button class="go" id="run" onclick="ask()">Analyze</button>
+        </div>
+        <label
+          ><span
+            ><input id="semantic" type="checkbox" /> Allow local MiniLM for
+            paraphrases</span
+          ></label
+        >
+        <p class="muted">
+          Use sum, mean, median, min, max, count or standard deviation,
+          optionally grouped by one column.
+        </p>
+        <div id="answer" class="note">
+          Try “Total Sales by Region” on the included synthetic orders.
+        </div>
+        <footer class="muted">
+          No raw SQL input · Files processed in memory · History clears on
+          reload
+        </footer>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        view = $("view"),
+        ink = "#132138",
+        a = "#1756cd",
+        b = "#b55024",
+        fmt = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+        pct = (x) => (100 * x).toFixed(1) + "%",
+        esc = (x) =>
+          String(x)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+      const cards = (rows) =>
+        '<div class="kpis">' +
+        rows
+          .map(
+            ([name, value, hint]) =>
+              '<div class="kpi"><span class="muted">' +
+              name +
+              "</span><b>" +
+              value +
+              "</b><small>" +
+              hint +
+              "</small></div>",
+          )
+          .join("") +
+        "</div>";
+      function charts(x, y) {
+        return (
+          '<div class="charts">' +
+          [x, y]
+            .map(
+              (z, i) =>
+                '<div class="card"><h2>' +
+                z +
+                '</h2><div class="plot" id="p' +
+                i +
+                '"></div></div>',
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function table(title, cols, rows) {
+        return (
+          "<article><h2>" +
+          title +
+          "</h2><table><thead><tr>" +
+          cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" +
+                r.map((v) => "<td>" + esc(v) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></article>"
+        );
+      }
+      function plot(i, data, more = {}) {
+        Plotly.react(
+          "p" + i,
+          data,
+          {
+            font: { family: "Segoe UI, Arial", color: ink },
+            margin: { l: 52, r: 22, t: 10, b: 50 },
+            colorway: [a, b, "#64748b", "#a58134"],
+            legend: { orientation: "h", y: -0.22 },
+            yaxis: { gridcolor: "#e5eaf0", rangemode: "tozero" },
+            ...more,
+          },
+          { displayModeBar: false, responsive: true },
+        );
+      }
+      function series(name, x, y, type = "bar") {
+        return { name, x, y, type, mode: "lines+markers", marker: { size: 5 } };
+      }
+
+      async function apiCall(url, data) {
+        const r = await fetch(
+          url,
+          data
+            ? {
+                method: "POST",
+                headers:
+                  data instanceof FormData
+                    ? {}
+                    : { "Content-Type": "application/json" },
+                body: data instanceof FormData ? data : JSON.stringify(data),
+              }
+            : {},
+        );
+        if (!r.ok) {
+          let e = await r.json().catch(() => ({}));
+          throw Error(
+            typeof e.detail === "string"
+              ? e.detail
+              : "Check your input fields.",
+          );
+        }
+        return r.json();
+      }
+      async function action(id, fn) {
+        const el = $(id);
+        el.innerHTML = "Working…";
+        try {
+          await fn(el);
+        } catch (e) {
+          el.innerHTML = '<span class="error">' + esc(e.message) + "</span>";
+        }
+      }
+      let d;
+      let historyRows = [];
+      function payload() {
+        let f = new FormData();
+        if ($("file").files.length) f.append("file", $("file").files[0]);
+        return f;
+      }
+      function render() {
+        $("benchmark").textContent =
+          d.passed + " / " + d.cases.length + " benchmark answers matched";
+        schema();
+      }
+      function schema() {
+        historyRows = [];
+        $("history").textContent = "Session only";
+        $("answer").textContent = "Choose an aggregate and a column.";
+        action("columns", async (el) => {
+          let x = await apiCall("/schema", payload());
+          el.innerHTML =
+            "<b>" +
+            fmt(x.quality.rows) +
+            " rows</b>" +
+            x.schema
+              .map(
+                (c, j) =>
+                  "<p>c" +
+                  j +
+                  " · " +
+                  esc(c.name) +
+                  '<br><span class="stamp">' +
+                  c.type +
+                  " · " +
+                  c.missing +
+                  " null</span></p>",
+              )
+              .join("");
+        });
+      }
+      function ask() {
+        action("answer", async (el) => {
+          let f = payload();
+          f.append("question", $("question").value);
+          f.append("semantic", $("semantic").checked);
+          let x = await apiCall("/analyze", f);
+          historyRows.unshift(x);
+          historyRows = historyRows.slice(0, 10);
+          $("history").innerHTML = historyRows
+            .map(
+              (r, i) =>
+                '<button onclick="showResult(' +
+                i +
+                ')">' +
+                esc(r.question) +
+                "</button>",
+            )
+            .join("");
+          showResult(0);
+        });
+      }
+      function showResult(j) {
+        const x = historyRows[j];
+        $("question").value = x.question;
+        $("answer").className = "";
+        $("answer").innerHTML =
+          '<article><div class="line"><b id="verified">Verified against pandas</b><button id="export">Export text ↓</button></div><h2>' +
+          esc(x.insight) +
+          "</h2><p>" +
+          esc(x.interpretation) +
+          '</p><div class="path">' +
+          x.trace
+            .map((v, i) => "<span>" + (i + 1) + " " + esc(v) + "</span>")
+            .join("") +
+          '</div></article><div class="charts"><div class="card"><h2>' +
+          esc(x.plan.op.toUpperCase()) +
+          '</h2><div id="plot"></div></div><div class="card">' +
+          table(
+            "Evidence",
+            ["Group", "Value"],
+            x.rows.map((r) => [r.label, fmt(r.value)]),
+          ) +
+          "<small>" +
+          x.quality.missing +
+          " missing cells · " +
+          x.quality.duplicates +
+          " duplicate rows retained</small></div></div><article><h2>Read-only SQL</h2><pre>" +
+          esc(x.sql) +
+          "</pre><small>Null grouping keys are excluded. Only observed values contribute to the aggregate.</small></article>";
+        if (x.chart === "bar")
+          Plotly.newPlot(
+            "plot",
+            [
+              series(
+                "Answer",
+                x.rows.map((r) => esc(r.label)),
+                x.rows.map((r) => r.value),
+              ),
+            ],
+            {
+              colorway: [a],
+              margin: { t: 5, l: 52, r: 18, b: 54 },
+              xaxis: { type: "category" },
+            },
+            { responsive: true, displayModeBar: false },
+          );
+        else $("plot").innerHTML = "<h1>" + fmt(x.rows[0].value) + "</h1>";
+        $("export").onclick = () => {
+          let link = document.createElement("a");
+          link.href = URL.createObjectURL(new Blob([x.report]));
+          link.download = "answer.txt";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+        };
+      }
+
+      apiCall("/report")
+        .then((x) => {
+          d = x;
+          render();
+          $("view").insertAdjacentHTML(
+            "beforeend",
+            '<span id="ready" style="display:block;width:1px;height:1px"></span>',
+          );
+        })
+        .catch((e) => {
+          $("view").textContent = e.message;
+        });
+    </script>
+  </body>
+</html>
