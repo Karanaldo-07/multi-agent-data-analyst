@@ -1,4 +1,4 @@
-# Multi-agent data analyst with independent result checks
+# Spreadsheet Analysis with Verified SQL Agents
 
 Ask a constrained question about a spreadsheet and inspect the calculation, group totals and verification evidence before quoting an answer.
 
@@ -60,4 +60,6 @@ Local pytest run — 7 passed in 3.63s. Edge was used to exercise the local inte
 
 [Learning path](LEARNING_GUIDE.md) · [Interview practice](INTERVIEW_GUIDE.md) · [Résumé notes](RESUME_GUIDE.md)
 
-[Karan Sampat Bise](https://github.com/Karanaldo-07) · AI-assisted portfolio project · [MIT code license](LICENSE)
+[Karan Sampat Bise](https://github.com/Karanaldo-07) · [MIT code license](LICENSE)
+
+**Artificial Intelligence Project** · Personal portfolio work. AI tools supported development and documentation.

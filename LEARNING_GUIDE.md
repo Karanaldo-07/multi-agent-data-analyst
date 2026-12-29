@@ -1,4 +1,4 @@
-# Learn Multi-agent data analyst with independent result checks
+# Learning guide · Spreadsheet Analysis with Verified SQL Agents
 
 Start with Python functions, DataFrame indexing, HTTP and basic probability. Review SQLGlot, ONNX Runtime, MiniLM, openpyxl. Keep a copy of the baseline report before experimenting.
 

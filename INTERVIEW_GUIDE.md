@@ -1,4 +1,4 @@
-# Multi-agent data analyst with independent result checks · interview practice
+# Interview guide · Spreadsheet Analysis with Verified SQL Agents
 
 ## 30 seconds
 

@@ -1,8 +1,8 @@
-# Multi-agent data analyst with independent result checks
+# Spreadsheet Analysis with Verified SQL Agents
 
 Ask a constrained question about a spreadsheet and inspect the calculation, group totals and verification evidence before quoting an answer.
 
-List under personal projects. This is AI-assisted work. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
+List under personal projects. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
 
 - Orchestrated ten LangGraph analysis steps from schema discovery through independent verification and export.
 - Implemented a typed aggregate grammar with SQL validation, restricted DuckDB execution and pandas reconciliation.
